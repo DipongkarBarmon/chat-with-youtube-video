@@ -1,4 +1,13 @@
+import os
+
 import streamlit as st
+
+# ✅ NEW: on Streamlit Cloud the key comes from "Secrets"
+try:
+    if "GEMINI_API_KEY" in st.secrets:
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass   # on your own computer, the .env file is used instead
 
 from yt_core import (
     TranscriptError,
